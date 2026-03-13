@@ -24,3 +24,9 @@ expertMode = true
 [postMerge]
 path = "scripts/post-merge.sh"
 timeoutMs = 20000
+
+[userenv]
+
+[userenv.shared]
+SUPABASE_URL = "https://zlrrctyyoeblgntdprfm.supabase.co"
+VITE_SUPABASE_URL = "https://zlrrctyyoeblgntdprfm.supabase.co"
