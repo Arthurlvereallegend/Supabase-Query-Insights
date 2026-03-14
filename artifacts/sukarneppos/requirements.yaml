@@ -1,0 +1,15 @@
+packages:
+  "framer-motion": "For premium smooth page transitions and scroll animations"
+  "date-fns": "To beautifully format dates in the dashboard"
+  "@hookform/resolvers": "For robust form validation with zod"
+  "react-hook-form": "For state management in new order forms"
+  "zod": "For schema validation"
+
+images:
+  - path: "artifacts/sukarneppos/public/images/hero-meat.png"
+    description: "Dark moody photography of a premium raw thick-cut ribeye steak on a dark slate board, sprinkled with coarse sea salt, peppercorns, and a sprig of fresh rosemary. Dramatic cinematic lighting, pure black background, extremely appetizing and luxurious."
+    aspect_ratio: "16:9"
+
+notes:
+  - App is fully disconnected from an Express backend, communicating directly with Supabase via the provided frontend client.
+  - Empty states are handled gracefully with fallback sample data for presentation purposes.

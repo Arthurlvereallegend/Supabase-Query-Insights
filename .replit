@@ -30,3 +30,4 @@ timeoutMs = 20000
 [userenv.shared]
 SUPABASE_URL = "https://zlrrctyyoeblgntdprfm.supabase.co"
 VITE_SUPABASE_URL = "https://zlrrctyyoeblgntdprfm.supabase.co"
+VITE_SUPABASE_ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InpscnJjdHl5b2VibGdudGRwcmZtIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzEwMzExMTQsImV4cCI6MjA4NjYwNzExNH0.PP1CzOHxSOMLcUN8_up9DnGkD9_gkrjt-FXqbgZXgkU"
