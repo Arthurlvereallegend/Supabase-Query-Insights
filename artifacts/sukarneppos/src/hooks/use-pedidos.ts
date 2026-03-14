@@ -8,10 +8,17 @@ export function usePedidos() {
       try {
         const { data, error } = await supabase
           .from("pedidos")
-          .select("*")
+          .select("*, clientes(nombre, telefono)")
           .order("created_at", { ascending: false });
-          
-        if (error) throw error;
+
+        if (error) {
+          const { data: fallback, error: fallbackError } = await supabase
+            .from("pedidos")
+            .select("*")
+            .order("created_at", { ascending: false });
+          if (fallbackError) throw fallbackError;
+          return (fallback || []) as Pedido[];
+        }
         return (data || []) as Pedido[];
       } catch (err) {
         console.warn("Failed to fetch pedidos", err);
@@ -21,18 +28,31 @@ export function usePedidos() {
   });
 }
 
-export function useCreatePedido() {
+export interface ItemPedido {
+  producto: string;
+  cantidad: number;
+  precio: number;
+}
+
+export function useCrearPedidoRPC() {
   const queryClient = useQueryClient();
   return useMutation({
-    mutationFn: async (nuevoPedido: Omit<Pedido, "id" | "created_at">) => {
-      const { data, error } = await supabase
-        .from("pedidos")
-        .insert([nuevoPedido])
-        .select()
-        .single();
-        
+    mutationFn: async ({
+      cliente_nombre,
+      cliente_telefono,
+      items
+    }: {
+      cliente_nombre: string;
+      cliente_telefono: string;
+      items: ItemPedido[];
+    }) => {
+      const { data, error } = await supabase.rpc("crear_pedido", {
+        p_cliente_nombre: cliente_nombre,
+        p_cliente_telefono: cliente_telefono,
+        p_items: items
+      });
       if (error) throw error;
-      return data as Pedido;
+      return data as string;
     },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["pedidos"] });
@@ -43,14 +63,14 @@ export function useCreatePedido() {
 export function useUpdatePedidoEstado() {
   const queryClient = useQueryClient();
   return useMutation({
-    mutationFn: async ({ id, estado }: { id: number; estado: string }) => {
+    mutationFn: async ({ id, estado }: { id: string; estado: string }) => {
       const { data, error } = await supabase
         .from("pedidos")
         .update({ estado })
         .eq("id", id)
         .select()
         .single();
-        
+
       if (error) throw error;
       return data as Pedido;
     },

@@ -20,14 +20,28 @@ export type Producto = {
   created_at?: string;
 };
 
+export type Cliente = {
+  id: string;
+  nombre: string;
+  telefono?: string;
+  created_at?: string;
+};
+
+export type PedidoItem = {
+  id?: number;
+  pedido_id?: string;
+  producto: string;
+  cantidad: number;
+  precio: number;
+};
+
 export type Pedido = {
-  id: number;
-  cliente: string;
+  id: string;
+  cliente_id?: string;
   total: number;
   estado?: string;
-  corte?: string;
-  kilos?: number;
   created_at?: string;
+  clientes?: { nombre: string; telefono?: string };
 };
 
 export type Inventario = {
