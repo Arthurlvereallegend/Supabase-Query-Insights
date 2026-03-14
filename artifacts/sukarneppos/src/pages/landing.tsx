@@ -46,7 +46,7 @@ export default function Landing() {
             
             <motion.div variants={fadeIn} className="flex flex-col sm:flex-row gap-4 justify-center items-center">
               <a 
-                href="https://wa.me/52TUWHATSAPP" 
+                href="https://wa.me/528182604321" 
                 target="_blank" 
                 rel="noreferrer"
                 className="w-full sm:w-auto px-8 py-4 rounded-xl font-semibold bg-primary text-primary-foreground hover:bg-primary/90 shadow-[0_0_40px_-10px_rgba(255,25,25,0.5)] hover:shadow-[0_0_60px_-15px_rgba(255,25,25,0.7)] transition-all duration-300 hover:-translate-y-1"
@@ -109,7 +109,7 @@ export default function Landing() {
               <p className="text-muted-foreground text-lg">Lo más pedido de nuestra vitrina a tu asador.</p>
             </div>
             <a 
-              href="https://wa.me/52TUWHATSAPP" 
+              href="https://wa.me/528182604321" 
               target="_blank" rel="noreferrer"
               className="px-6 py-3 rounded-xl font-semibold bg-secondary text-secondary-foreground hover:bg-secondary/80 transition-colors border border-border"
             >
@@ -152,7 +152,7 @@ export default function Landing() {
                     <div className="flex items-center justify-between mt-auto pt-4 border-t border-border/50">
                       <span className="text-xl font-bold text-foreground">${producto.precio}</span>
                       <a 
-                        href={`https://wa.me/52TUWHATSAPP?text=Hola, me interesa pedir: ${producto.nombre}`}
+                        href={`https://wa.me/528182604321?text=Hola, me interesa pedir: ${producto.nombre}`}
                         target="_blank" rel="noreferrer"
                         className="text-sm font-semibold text-primary hover:text-primary/80 transition-colors"
                       >
@@ -189,7 +189,7 @@ export default function Landing() {
               </div>
 
               <a 
-                href="https://wa.me/52TUWHATSAPP" 
+                href="https://wa.me/528182604321" 
                 target="_blank" 
                 rel="noreferrer"
                 className="inline-flex items-center gap-2 px-8 py-4 rounded-xl font-semibold bg-white text-black hover:bg-zinc-200 transition-colors"

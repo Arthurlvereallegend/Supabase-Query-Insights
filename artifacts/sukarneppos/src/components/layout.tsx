@@ -1,6 +1,6 @@
 import { ReactNode } from "react";
 import { Link, useLocation } from "wouter";
-import { Settings, MessageCircle, Menu, X, Beef } from "lucide-react";
+import { Settings, MessageCircle, Menu, X, UtensilsCrossed } from "lucide-react";
 import { useState, useEffect } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 
@@ -9,7 +9,7 @@ function BetaBanner() {
     <div className="bg-amber-500/10 border-b border-amber-500/20 text-amber-500 py-2.5 px-4 text-center text-sm font-medium sticky top-0 z-50 flex items-center justify-center gap-2 backdrop-blur-sm">
       <Settings className="w-4 h-4 animate-[spin_4s_linear_infinite]" />
       <span>
-        PPOS v1.0 | Entorno de Validación — <a href="https://wa.me/52TUWHATSAPP" target="_blank" rel="noreferrer" className="underline hover:text-amber-400 transition-colors">Reporta incidencias a tu supervisor</a>
+        PPOS v1.0 | Entorno de Validación — <a href="https://wa.me/528182604321" target="_blank" rel="noreferrer" className="underline hover:text-amber-400 transition-colors">Reporta incidencias a tu supervisor</a>
       </span>
     </div>
   );
@@ -36,7 +36,7 @@ function Navbar() {
         <div className="flex justify-between items-center h-20">
           <Link href="/" className="flex items-center gap-3 group">
             <div className="bg-primary/10 p-2.5 rounded-xl group-hover:bg-primary/20 transition-colors">
-              <Beef className="w-7 h-7 text-primary" />
+              <UtensilsCrossed className="w-7 h-7 text-primary" />
             </div>
             <div>
               <h1 className="font-display font-bold text-2xl tracking-tight text-foreground leading-none">
@@ -105,7 +105,7 @@ function Navbar() {
 function FloatingWhatsApp() {
   return (
     <a
-      href="https://wa.me/52TUWHATSAPP"
+      href="https://wa.me/528182604321"
       target="_blank"
       rel="noreferrer"
       className="fixed bottom-6 right-6 z-50 bg-[#25D366] text-white p-4 rounded-full shadow-[0_8px_30px_rgba(37,211,102,0.4)] hover:scale-110 hover:shadow-[0_12px_40px_rgba(37,211,102,0.6)] transition-all duration-300 active:scale-95 group"
@@ -125,7 +125,7 @@ function Footer() {
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8 text-center md:text-left">
           <div>
             <div className="flex items-center gap-2 justify-center md:justify-start mb-4">
-              <Beef className="w-6 h-6 text-primary" />
+              <UtensilsCrossed className="w-6 h-6 text-primary" />
               <h2 className="font-display font-bold text-xl">SuKarNeppo'S</h2>
             </div>
             <p className="text-muted-foreground text-sm leading-relaxed max-w-xs mx-auto md:mx-0">
@@ -137,7 +137,7 @@ function Footer() {
             <ul className="space-y-2 text-sm text-muted-foreground">
               <li>Gustavo Díaz Ordaz #48</li>
               <li>Tlaxco, Tlaxcala, México</li>
-              <li>wa.me/52TUWHATSAPP</li>
+              <li><a href="https://wa.me/528182604321" target="_blank" rel="noreferrer" className="hover:text-primary transition-colors">+52 818 260 43 21</a></li>
             </ul>
           </div>
           <div>
