@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { format } from "date-fns";
 import { es } from "date-fns/locale";
 import { useForm, useFieldArray } from "react-hook-form";
@@ -7,10 +7,11 @@ import * as z from "zod";
 import { motion } from "framer-motion";
 import {
   TrendingUp, ShoppingBag, Clock, Plus, Trash2,
-  CheckCircle2, Truck, MoreVertical, PackagePlus
+  CheckCircle2, Truck, MoreVertical, PackagePlus,
+  Wifi, WifiOff, RefreshCw
 } from "lucide-react";
 
-import { usePedidos, useCrearPedidoRPC, useUpdatePedidoEstado } from "@/hooks/use-pedidos";
+import { usePedidos, useCrearPedidoRPC, useUpdatePedidoEstado, useOfflineSync, getPendingOfflineCount } from "@/hooks/use-pedidos";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger, DialogFooter } from "@/components/ui/dialog";
 import { Form, FormField, FormItem, FormLabel, FormControl, FormMessage } from "@/components/ui/form";
 import { Input } from "@/components/ui/input";
@@ -34,8 +35,19 @@ export default function Dashboard() {
   const { data: pedidos, isLoading } = usePedidos();
   const crearPedido = useCrearPedidoRPC();
   const updateStatus = useUpdatePedidoEstado();
+  const { sync } = useOfflineSync();
   const [isDialogOpen, setIsDialogOpen] = useState(false);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
+  const [isOnline, setIsOnline] = useState(navigator.onLine);
+  const [offlinePending, setOfflinePending] = useState(getPendingOfflineCount());
+
+  useEffect(() => {
+    const up = () => { setIsOnline(true); setOfflinePending(getPendingOfflineCount()); };
+    const down = () => setIsOnline(false);
+    window.addEventListener("online", up);
+    window.addEventListener("offline", down);
+    return () => { window.removeEventListener("online", up); window.removeEventListener("offline", down); };
+  }, []);
 
   const form = useForm<PedidoForm>({
     resolver: zodResolver(pedidoSchema),
@@ -65,6 +77,7 @@ export default function Dashboard() {
         cliente_telefono: data.cliente_telefono,
         items: data.items
       });
+      setOfflinePending(getPendingOfflineCount());
       setIsDialogOpen(false);
       form.reset();
     } catch (err: unknown) {
@@ -103,7 +116,26 @@ export default function Dashboard() {
       {/* Header */}
       <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center mb-8 gap-4">
         <div>
-          <h1 className="font-display text-3xl font-bold text-foreground">Dashboard PPOS</h1>
+          <div className="flex items-center gap-3 flex-wrap">
+            <h1 className="font-display text-3xl font-bold text-foreground">Dashboard PPOS</h1>
+            <span className={`inline-flex items-center gap-1.5 text-xs font-semibold px-2.5 py-1 rounded-full border ${
+              isOnline
+                ? "bg-emerald-500/10 text-emerald-500 border-emerald-500/20"
+                : "bg-red-500/10 text-red-500 border-red-500/20"
+            }`}>
+              {isOnline ? <Wifi className="w-3 h-3" /> : <WifiOff className="w-3 h-3" />}
+              {isOnline ? "En línea · Realtime" : "Sin conexión"}
+            </span>
+            {offlinePending > 0 && (
+              <button
+                onClick={async () => { await sync(); setOfflinePending(getPendingOfflineCount()); }}
+                className="inline-flex items-center gap-1.5 text-xs font-semibold px-2.5 py-1 rounded-full border bg-amber-500/10 text-amber-500 border-amber-500/20 hover:bg-amber-500/20 transition-colors"
+              >
+                <RefreshCw className="w-3 h-3" />
+                {offlinePending} pedido{offlinePending > 1 ? "s" : ""} pendiente{offlinePending > 1 ? "s" : ""} — Sincronizar
+              </button>
+            )}
+          </div>
           <p className="text-muted-foreground mt-1">Gestión de pedidos e ingresos diarios.</p>
         </div>
 
