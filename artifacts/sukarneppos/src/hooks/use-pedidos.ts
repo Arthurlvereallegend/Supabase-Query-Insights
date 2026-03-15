@@ -112,24 +112,46 @@ export function useCrearPedidoRPC() {
         return "offline";
       }
 
+      const total = items.reduce((s, i) => s + i.cantidad * i.precio, 0);
+
+      // 1. Intentar con la RPC crear_pedido
       const { data, error } = await supabase.rpc("crear_pedido", {
         p_cliente_nombre: cliente_nombre,
         p_cliente_telefono: cliente_telefono,
         p_items: items
       });
 
-      if (error) {
+      if (!error) return data as string;
+
+      console.warn("RPC crear_pedido falló, intentando INSERT directo:", error.message);
+
+      // 2. Fallback: INSERT directo en pedidos
+      const { data: fallback, error: fallbackError } = await supabase
+        .from("pedidos")
+        .insert({
+          cliente: cliente_nombre,
+          total,
+          estado: "Pendiente",
+          corte: items.map(i => i.producto).join(", "),
+          kilos: items.reduce((s, i) => s + i.cantidad, 0)
+        })
+        .select()
+        .single();
+
+      if (fallbackError) {
         enqueueOffline(order);
-        throw error;
+        throw new Error(
+          `RPC: ${error.message} | INSERT: ${fallbackError.message}`
+        );
       }
 
-      return data as string;
+      return String((fallback as { id: string | number }).id);
     },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["pedidos"] });
       queryClient.invalidateQueries({ queryKey: ["inventario"] });
     },
-    retry: 1
+    retry: 0
   });
 }
 
