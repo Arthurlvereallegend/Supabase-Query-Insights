@@ -1,0 +1,12 @@
+{
+  "expo": {
+    "extra": {
+      "eas": {
+        "projectId": "83732574-9fa7-4e26-8020-ddc36c913119"
+      }
+    },
+    "android": {
+      "package": "Ycom.camilagretel.ia"
+    }
+  }
+}
